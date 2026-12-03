@@ -21,7 +21,7 @@ built on the official CurseForge API. About 6 MB instead of the 643 MB CurseForg
 - **Tells you when a new version of the app is out**, with a link to the download (can be turned
   off).
 - **Required dependencies** are installed too.
-- **Website-only addons** are marked "CurseForge only". Their **Download…** button opens the right
+- **Website-only addons** are marked "CurseForge only". Their **Download** button opens the right
   file on CurseForge; drop the zip on the window (or install it on the **From file** tab) and
   it's then tracked for updates. See [the FAQ](#why-cant-some-addons-be-installed-directly).
 - Folders the app didn't install and can't identify are listed but never touched.
@@ -70,7 +70,7 @@ the CurseForge API. When an author turns this off, CurseForge gives apps no down
 Forever AddOn Manager can't install or update that addon for you. Popular examples include
 Details!, DBM, Auctionator and Bagnon. The CurseForge website itself still offers the download.
 
-These addons show a **CurseForge only** label and a **Download…** button. Click it, let the zip
+These addons show a **CurseForge only** label and a **Download** button. Click it, let the zip
 download in your browser, then drag the zip onto the app window or install it on the
 **Get Addons → From file** tab.
 The app recognises the addon and lets you know when a new version is out.

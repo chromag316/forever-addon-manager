@@ -91,7 +91,7 @@ function renderBanners() {
   const parts = [];
   if (!ov.hasKey && tab !== "installed") {
     parts.push(`<div class="banner info">${icon("i-key")}<span class="text">Add your free CurseForge API key to get started.</span>
-      <button data-url="https://console.curseforge.com/">Get a key</button><button data-action="settings">Open Settings…</button></div>`);
+      <button data-url="https://console.curseforge.com/">Get a key</button><button data-action="settings">Open Settings</button></div>`);
   }
   const close = (what) => `<button class="close" data-dismiss="${what}" title="Dismiss" aria-label="Dismiss">${icon("i-close")}</button>`;
   if (appUpdate) {
@@ -127,7 +127,7 @@ function addonRow(a) {
   const u = updates.get(a.modId);
   let status;
   if (a.ignored) status = `<span class="muted">Updates off</span>`;
-  else if (u && u.websiteOnly) status = `<button class="btn small" data-action="download" data-url="${esc(u.downloadPage || a.websiteUrl || "")}" data-name="${esc(a.name)}" title="${esc(WEBSITE_ONLY_TIP)}">Download ${esc(u.versionLabel)}…</button>`;
+  else if (u && u.websiteOnly) status = `<button class="btn small" data-action="download" data-url="${esc(u.downloadPage || a.websiteUrl || "")}" data-name="${esc(a.name)}" title="${esc(WEBSITE_ONLY_TIP)}">Download ${esc(u.versionLabel)}</button>`;
   else if (u && u.commit) status = `<button class="btn small primary" data-action="update" data-id="${a.modId}" title="The repository has a new commit (${esc(u.commit)}) but no new version number." ${busy ? "disabled" : ""}>Update (new commit ${esc(u.commit)})</button>`;
   else if (u) status = `<button class="btn small primary" data-action="update" data-id="${a.modId}" ${busy ? "disabled" : ""}>Update to ${esc(u.versionLabel)}</button>`;
   else status = `<span class="ok" title="Up to date">${icon("i-check")}</span>`;
@@ -144,7 +144,7 @@ function renderInstalled() {
   if (!ov.installed.length && !ov.untracked.length) {
     el.innerHTML = `<div class="empty"><svg viewBox="-4 -4 108 108"><use href="#i-piece"/></svg>
       <h3>No addons found</h3><p>${esc(ov.settings.addonsPath)}</p>
-      ${ov.addonsPathExists ? "" : `<p style="margin-top:10px">This folder doesn't exist. <button class="link" data-action="settings">Choose your AddOns folder…</button></p>`}</div>`;
+      ${ov.addonsPathExists ? "" : `<p style="margin-top:10px">This folder doesn't exist. <button class="link" data-action="settings">Choose your AddOns folder</button></p>`}</div>`;
     return;
   }
   const groups = [["curseforge", "CurseForge"], ["git", "Git"], ["folder", "From file"]];
@@ -181,7 +181,7 @@ function renderWelcome(el) {
           <p id="welcome-msg" class="welcome-msg" hidden></p></div></li>
       </ol>
       <p class="folder">Your addons will be read from <span id="welcome-path"></span>
-        <button class="link" data-action="settings">Change…</button></p>
+        <button class="link" data-action="settings">Change</button></p>
       <p id="welcome-path-warn" class="welcome-msg" hidden>This folder doesn't exist yet. Choose your WoW Forever <em>Interface/AddOns</em> folder.</p>
       <p class="muted">You can already install addons from Git or a folder on the Get Addons tab without a key.</p>
     </div>`;
@@ -225,7 +225,7 @@ async function saveWelcomeKey() {
 function catalogRow(m) {
   let action;
   if (isInstalled(m.id)) action = `<span class="muted">Installed</span>`;
-  else if (m.websiteOnly) action = `<button class="btn small" data-action="download" data-url="${esc(downloadPageOf(m))}" data-name="${esc(m.name)}" title="${esc(WEBSITE_ONLY_TIP)}">Download…</button>`;
+  else if (m.websiteOnly) action = `<button class="btn small" data-action="download" data-url="${esc(downloadPageOf(m))}" data-name="${esc(m.name)}" title="${esc(WEBSITE_ONLY_TIP)}">Download</button>`;
   else action = `<button class="btn small" data-action="install" data-id="${m.id}" ${busy ? "disabled" : ""}>Install</button>`;
   const logo = m.logo && m.logo.thumbnailUrl ? `<img class="thumb" src="${esc(m.logo.thumbnailUrl)}" alt="">` : `<div class="thumb">${icon("i-piece-line")}</div>`;
   const badge = m.websiteOnly && !isInstalled(m.id) ? `<span class="badge" title="${esc(WEBSITE_ONLY_TIP)}">CurseForge only</span>` : "";
@@ -351,7 +351,7 @@ async function startup() {
 function startDownload(url, name) {
   openUrl(url);
   notice = { text: `Downloading ${name} in your browser. When it's done, drag the zip onto this window or choose it here.`,
-    buttons: [{ label: "Install from zip…", action: "install-zip" }] };
+    buttons: [{ label: "Install from zip", action: "install-zip" }] };
   render();
 }
 
@@ -524,7 +524,7 @@ document.addEventListener("click", async (e) => {
         if (manual && manual.length) {
           notice = { text: `Installed ${m ? m.name : "the addon"}. It also needs ${manual.map((d) => d.name).join(", ")}, which ${manual.length === 1 ? "its author only allows" : "their authors only allow"} downloading from CurseForge.`,
             buttons: manual.filter((d) => d.downloadPage).slice(0, 3).map((d) => ({ label: `Download ${d.name}`, url: d.downloadPage }))
-              .concat([{ label: "Install from zip…", action: "install-zip" }]) };
+              .concat([{ label: "Install from zip", action: "install-zip" }]) };
         }
       });
       break;
