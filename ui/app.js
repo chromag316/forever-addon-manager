@@ -20,10 +20,12 @@ let notice = null;            // string, or { text, buttons: [{ label, url } | {
 let tab = "installed";
 let source = "curseforge";
 let catalog = [];
+let catalogBatches = 0;       // how many batches loaded; each addon remembers which batch it came in
 let catalogDone = false;
 let loadingCatalog = false;
 let catalogFailed = false;
 let lookedUp = null;
+let lookingUp = false;        // a Project ID lookup is in flight
 
 // ---------- helpers ----------
 
@@ -259,16 +261,20 @@ function renderBrowse() {
   const projectId = /^\d+$/.test(q) ? Number(q) : null;
   let results;
   if (projectId) results = lookedUp && lookedUp.id === projectId ? [lookedUp] : [];
-  else if (q) results = catalog.filter((m) => (m.name + " " + (m.summary || "")).toLowerCase().includes(q.toLowerCase()));
+  // While searching, matches from the newest batch go on top so new finds are seen
+  // (sort is stable, so each batch keeps CurseForge's order).
+  else if (q) results = catalog.filter((m) => (m.name + " " + (m.summary || "")).toLowerCase().includes(q.toLowerCase()))
+    .sort((a, b) => b.batch - a.batch);
   else results = catalog;
   $("#cf-list").innerHTML = results.map(catalogRow).join("");
   $("#cf-retry").hidden = !catalogFailed || loadingCatalog;
+  $("#cf-spinner").hidden = projectId ? !lookingUp : !loadingCatalog;
   const noMatch = q && !projectId && !results.length;
   $("#cf-note").textContent = !ov.hasKey ? "Add your API key in Settings to browse CurseForge."
     : projectId ? ""
     : catalogFailed ? "Couldn't load more addons."
-    : noMatch ? (catalogDone ? `No addons match “${q}”.` : `No addons match “${q}” yet. Still loading…`)
-    : loadingCatalog ? (catalog.length ? "Loading more…" : "Loading…")
+    : loadingCatalog ? "Loading…"
+    : noMatch ? `No addons match “${q}”.`
     : catalogDone ? `All ${catalog.length} addons loaded`
     : "";
 
@@ -382,7 +388,8 @@ async function loadMore(batches) {
     for (let i = 0; i < batches; i++) {
       const page = await invoke("browse", { excluding: catalog.map((m) => m.id) });
       if (!page.length) { catalogDone = true; break; }
-      catalog.push(...page);
+      const batch = catalogBatches++;
+      catalog.push(...page.map((m) => ({ ...m, batch })));
     }
   } catch (e) {
     // Stop auto-loading until the user presses Retry, so a network problem can't loop.
@@ -550,9 +557,16 @@ $("#cf-filter").addEventListener("input", () => {
   fillIfNeeded();
   const q = $("#cf-filter").value.trim();
   clearTimeout(lookupTimer);
-  if (/^\d+$/.test(q)) {
+  lookingUp = /^\d+$/.test(q);
+  if (lookingUp) {
+    render();
     lookupTimer = setTimeout(async () => {
-      try { lookedUp = await invoke("lookup", { modId: Number(q) }); } catch (e) { error = String(e); }
+      let found = null;
+      try { found = await invoke("lookup", { modId: Number(q) }); } catch (e) { error = String(e); }
+      // Ignore the answer if the user has typed something else meanwhile.
+      if ($("#cf-filter").value.trim() !== q) return;
+      lookedUp = found;
+      lookingUp = false;
       render();
     }, 300);
   }

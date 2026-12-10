@@ -137,6 +137,13 @@ main { flex: 1; overflow: auto; }
 .btn.square { padding: 5px 8px; display: grid; place-items: center; }
 .field-row { display: flex; gap: 8px; align-items: center; margin: 12px 0 6px; }
 .field-row input { flex: 1; min-width: 0; }
+/* Search field with a spinner inside it on the right while addons load */
+.search-box { position: relative; flex: 1; display: flex; min-width: 0; }
+.search-box input { padding-right: 32px; }
+/* No clear (×) button: the loading spinner sits there instead */
+.search-box input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; display: none; }
+.search-box .spinner { position: absolute; right: 10px; top: 50%; margin-top: -6.5px; pointer-events: none; border-top-color: var(--accent); }
+.search-box .spinner[hidden] { display: none; }
 input[type=text], input[type=search], input[type=password], select {
   height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); outline: none;
 }

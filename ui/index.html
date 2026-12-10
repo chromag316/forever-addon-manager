@@ -65,7 +65,10 @@
       <div id="src-curseforge" class="source">
         <p class="help intro">Addons marked <span class="badge">CurseForge only</span> can only be downloaded on the CurseForge website, by their author's choice. Download the zip there, then drag it onto this window or install it on the <button class="link inline" data-source="folder">From file</button> tab. The app still tracks and checks them for updates.</p>
         <div class="field-row">
-          <input id="cf-filter" type="search" placeholder="Search addons by name or Project ID" autocomplete="off">
+          <span class="search-box">
+            <input id="cf-filter" type="search" placeholder="Search addons by name or Project ID" autocomplete="off">
+            <span id="cf-spinner" class="spinner" role="status" aria-label="Loading addons" title="Loading addons from CurseForge" hidden></span>
+          </span>
         </div>
         <ul id="cf-list" class="list"></ul>
         <!-- Scrolling near this footer loads the next batch automatically. -->
