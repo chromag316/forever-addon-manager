@@ -268,7 +268,7 @@ function renderBrowse() {
   else results = catalog;
   $("#cf-list").innerHTML = results.map(catalogRow).join("");
   $("#cf-retry").hidden = !catalogFailed || loadingCatalog;
-  $("#cf-spinner").hidden = projectId ? !lookingUp : !loadingCatalog;
+  showSpinner(projectId ? lookingUp : loadingCatalog);
   const noMatch = q && !projectId && !results.length;
   $("#cf-note").textContent = !ov.hasKey ? "Add your API key in Settings to browse CurseForge."
     : projectId ? ""
@@ -377,6 +377,15 @@ async function chooseZips() {
   if (!T) return;
   const picked = await T.dialog.open({ multiple: true, title: "Choose addon zips", filters: [{ name: "Addon zip", extensions: ["zip"] }] });
   if (picked) await installZips(Array.isArray(picked) ? picked : [picked]);
+}
+
+// Between two batches loading stops for an instant. Hiding the spinner then would restart its
+// animation each batch, so hide it only once nothing has loaded for a moment.
+let spinnerHideTimer;
+function showSpinner(on) {
+  clearTimeout(spinnerHideTimer);
+  if (on) $("#cf-spinner").hidden = false;
+  else spinnerHideTimer = setTimeout(() => { $("#cf-spinner").hidden = true; }, 250);
 }
 
 async function loadMore(batches) {
