@@ -46,10 +46,13 @@ Run them with `cargo test --manifest-path src-tauri/Cargo.toml -- --ignored`.
 
 ## Releasing
 1. Set the new version in `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml` and
-   `package.json`, and update the download links in `README.md`.
+   `package.json`, update the download links in `README.md`, and add the version at the top of
+   the **What's new** list under them.
 2. Commit and push to `main`, and wait for CI to pass on macOS, Windows and Linux.
 3. Tag and push: `git tag -a v1.2.3 -m "Forever AddOn Manager 1.2.3" && git push origin v1.2.3`.
    The tag must match the version in `tauri.conf.json`, or the release job stops.
+4. Once the release is published, add a `## What's new in 1.2.3` section at the top of its notes
+   on GitHub (the notes CI writes only cover downloads and the first start).
 
 CI then builds the installers (`Forever-AddOn-Manager-<version>-macOS.dmg`,
 `…-Windows-x64-setup.exe`, `…-Linux-amd64.deb`, `…-Linux-x86_64.rpm`) and publishes the
