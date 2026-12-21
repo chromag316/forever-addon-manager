@@ -40,6 +40,18 @@ built on the official CurseForge API. About 6 MB instead of the 643 MB CurseForg
 Release notes and all files: [v1.1.3](https://github.com/chromag316/forever-addon-manager/releases/tag/v1.1.3).
 Newer versions, if any, are on the [latest release](https://github.com/chromag316/forever-addon-manager/releases/latest) page.
 
+**What's new**
+- **1.1.3:** the loading spinner in the CurseForge search field no longer starts over each time a
+  batch of addons has loaded.
+- **1.1.2:** searching CurseForge shows that addons are still being loaded:
+  - a spinner in the search field while addons load or a Project ID is looked up (the clear ×
+    button is gone to make room for it);
+  - "Loading…" below the list;
+  - newly found matches appear at the top of the list.
+
+  Also fixed: typing a new Project ID while an earlier one was still being looked up could show the
+  earlier addon.
+
 **First start**
 - **macOS:** open the .dmg and drag the app to Applications. It isn't notarized by Apple, so the
   first time right-click it and choose **Open**.
