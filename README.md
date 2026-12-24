@@ -52,7 +52,7 @@ Newer versions, if any, are on the [latest release](https://github.com/chromag31
   Also fixed: typing a new Project ID while an earlier one was still being looked up could show the
   earlier addon.
 
-**First start**
+### First start
 - **macOS:** open the .dmg and drag the app to Applications. It isn't notarized by Apple, so the
   first time right-click it and choose **Open**.
 - **Windows:** run the installer. If SmartScreen shows "Windows protected your PC" (it can for
@@ -100,6 +100,9 @@ App data (`state.json` and the API key file, readable only by you):
 - Linux: `~/.local/share/ForeverAddons`
 
 ## Code signing policy
+Releases up to and including 1.1.3 aren't signed yet, so Windows may show a SmartScreen warning.
+Signing is prepared in the release workflow, and this policy applies once it's switched on.
+
 Free code signing for the Windows installer is provided by [SignPath.io](https://about.signpath.io),
 certificate by [SignPath Foundation](https://signpath.org).
 
