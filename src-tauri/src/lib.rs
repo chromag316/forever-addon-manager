@@ -225,5 +225,5 @@ pub fn run() {
             test_key, version_types, app_update, dismiss_app_update
         ])
         .run(tauri::generate_context!())
-        .expect("error while running Forever AddOn Manager");
+        .expect("error while running Forged Forever AddOn Manager");
 }

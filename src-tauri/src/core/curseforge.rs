@@ -163,7 +163,7 @@ fn connect_error(e: reqwest::Error) -> String {
     if e.is_timeout() {
         "CurseForge didn't answer in time. Check your internet connection and try again.".into()
     } else if e.is_connect() {
-        "Couldn't connect to CurseForge. Check your internet connection, or allow Forever AddOn Manager in your firewall.".into()
+        "Couldn't connect to CurseForge. Check your internet connection, or allow Forged Forever AddOn Manager in your firewall.".into()
     } else {
         format!("Couldn't reach CurseForge: {e}")
     }
