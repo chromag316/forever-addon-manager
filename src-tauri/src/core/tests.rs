@@ -155,7 +155,7 @@ fn toc_version_field() {
 
 #[test]
 fn app_version_compare() {
-    use super::app_update::{is_newer, tag_from_location};
+    use super::app_update::{is_moved_latest, is_newer, tag_from_location};
     assert!(is_newer("1.1.0", "1.0.0"));
     assert!(is_newer("v1.10.0", "1.9.2"));
     assert!(is_newer("2", "1.9.9"));
@@ -166,6 +166,10 @@ fn app_version_compare() {
     assert!(!is_newer("nightly", "1.0.0"));
     assert_eq!(tag_from_location("https://github.com/chromag316/forever-addon-manager/releases/tag/v1.2.0").as_deref(), Some("v1.2.0"));
     assert_eq!(tag_from_location("https://github.com/chromag316/forever-addon-manager/releases"), None);
+    // A renamed repository redirects to its new /releases/latest first.
+    assert!(is_moved_latest("https://github.com/chromag316/new-name/releases/latest"));
+    assert!(!is_moved_latest("https://example.com/chromag316/new-name/releases/latest"));
+    assert!(!is_moved_latest("https://github.com/chromag316/forever-addon-manager/releases"));
 }
 
 /// Without a CurseForge key (or for an addon CurseForge doesn't know), a zip install is
