@@ -1,4 +1,4 @@
-# Builds and tests Forever AddOn Manager on macOS, Windows and Linux.
+# Builds and tests Forged Forever AddOn Manager on macOS, Windows and Linux.
 # Pushing a version tag (e.g. `git tag v0.1.0 && git push origin v0.1.0`) also publishes a
 # GitHub Release with the installers. The tag must match "version" in src-tauri/tauri.conf.json.
 name: Build
@@ -65,7 +65,7 @@ jobs:
         run: |
           set -euo pipefail
           V=$(node -p "require('./src-tauri/tauri.conf.json').version")
-          N="Forever-AddOn-Manager-$V"
+          N="Forged-Forever-AddOn-Manager-$V"
           mkdir -p out
           # `find` instead of ** globs: macOS runners ship bash 3.2, which has no globstar.
           collect() { find src-tauri/target -path "*/release/bundle/$1/*" -name "$2" -type f | while read -r f; do cp "$f" "out/$N-$3"; done; }
@@ -159,22 +159,22 @@ jobs:
           done
       - uses: softprops/action-gh-release@v3
         with:
-          name: Forever AddOn Manager ${{ github.ref_name }}
+          name: Forged Forever AddOn Manager ${{ github.ref_name }}
           files: out/*
           body: |
             ## Download
             | System | File |
             |---|---|
-            | macOS 11+ (Intel and Apple Silicon) | `Forever-AddOn-Manager-…-macOS.dmg` |
-            | Windows 10/11 | `Forever-AddOn-Manager-…-Windows-x64-setup.exe` |
-            | Debian / Ubuntu | `Forever-AddOn-Manager-…-Linux-amd64.deb` |
-            | Fedora / openSUSE | `Forever-AddOn-Manager-…-Linux-x86_64.rpm` |
+            | macOS 11+ (Intel and Apple Silicon) | `Forged-Forever-AddOn-Manager-…-macOS.dmg` |
+            | Windows 10/11 | `Forged-Forever-AddOn-Manager-…-Windows-x64-setup.exe` |
+            | Debian / Ubuntu | `Forged-Forever-AddOn-Manager-…-Linux-amd64.deb` |
+            | Fedora / openSUSE | `Forged-Forever-AddOn-Manager-…-Linux-x86_64.rpm` |
             | Arch Linux | Build the package yourself, see the [README](https://github.com/chromag316/forever-addon-manager#first-start) |
 
             ## First start
             - **macOS:** open the .dmg and drag the app to Applications. The app isn't notarized by Apple, so the first time right-click it and choose **Open**.
             - **Windows:** run the installer. If SmartScreen shows "Windows protected your PC" (it can for new releases until enough people have downloaded them), choose **More info → Run anyway**.
-            - **Linux:** install the .deb (`sudo apt install ./Forever-AddOn-Manager-…-Linux-amd64.deb`) or the .rpm (`sudo dnf install ./Forever-AddOn-Manager-…-Linux-x86_64.rpm`). On Arch, build the package yourself with the [steps in the README](https://github.com/chromag316/forever-addon-manager#first-start).
+            - **Linux:** install the .deb (`sudo apt install ./Forged-Forever-AddOn-Manager-…-Linux-amd64.deb`) or the .rpm (`sudo dnf install ./Forged-Forever-AddOn-Manager-…-Linux-x86_64.rpm`). On Arch, build the package yourself with the [steps in the README](https://github.com/chromag316/forever-addon-manager#first-start).
 
             Then open **Settings** in the app, paste your free CurseForge API key from [console.curseforge.com](https://console.curseforge.com) and click **Save Key**. Check the AddOns folder there too; your WoW Forever addons are found automatically.
 
