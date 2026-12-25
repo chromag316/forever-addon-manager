@@ -1,5 +1,5 @@
 "use strict";
-// Forever AddOn Manager – window logic. Talks to the Rust side through Tauri commands.
+// Forged Forever AddOn Manager – window logic. Talks to the Rust side through Tauri commands.
 
 const T = window.__TAURI__;
 const invoke = (cmd, args) => (T ? T.core.invoke(cmd, args) : window.__mock(cmd, args));
@@ -12,7 +12,7 @@ let ov = null;                // overview from Rust: installed, untracked, setti
 let updates = new Map();      // modId -> { name, versionLabel, websiteOnly, downloadPage, commit }
 let lastCheck = 0;            // time of the last successful update check
 let lastAuto = null;          // { time, text } of the last automatic update, shown on Installed
-let appUpdate = null;         // { version, url } when a newer Forever AddOn Manager is out
+let appUpdate = null;         // { version, url } when a newer Forged Forever AddOn Manager is out
 let lastAppCheck = 0;
 let busy = null;
 let error = null;
@@ -97,7 +97,7 @@ function renderBanners() {
   }
   const close = (what) => `<button class="close" data-dismiss="${what}" title="Dismiss" aria-label="Dismiss">${icon("i-close")}</button>`;
   if (appUpdate) {
-    parts.push(`<div class="banner info" role="status">${icon("i-download")}<span class="text">Forever AddOn Manager ${esc(appUpdate.version)} is available (you have ${esc(ov.appVersion)}).</span>
+    parts.push(`<div class="banner info" role="status">${icon("i-download")}<span class="text">Forged Forever AddOn Manager ${esc(appUpdate.version)} is available (you have ${esc(ov.appVersion)}).</span>
       <button data-url="${esc(appUpdate.url)}">Download</button>${close("app-update")}</div>`);
   }
   // Key problems get a direct way to fix them.
@@ -171,7 +171,7 @@ function renderWelcome(el) {
     el.classList.add("welcome-view");
     el.innerHTML = `<div class="welcome">
       <img class="welcome-icon" src="app-icon.png" alt="">
-      <h2>Welcome to Forever AddOn Manager</h2>
+      <h2>Welcome to Forged Forever AddOn Manager</h2>
       <p class="lead">To find, install and update your WoW Forever addons, the app needs a free CurseForge API key. It only takes a minute.</p>
       <ol class="steps">
         <li><span class="num">1</span><div><strong>Get a free key</strong>
