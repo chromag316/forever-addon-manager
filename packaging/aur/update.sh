@@ -7,7 +7,7 @@ cd "$(dirname "$0")"
 
 ver="${1:?usage: update.sh <version>}"
 repo="chromag316/forever-addon-manager"
-deb_url="https://github.com/$repo/releases/download/v$ver/Forever-AddOn-Manager-$ver-Linux-amd64.deb"
+deb_url="https://github.com/$repo/releases/download/v$ver/Forged-Forever-AddOn-Manager-$ver-Linux-amd64.deb"
 lic_url="https://raw.githubusercontent.com/$repo/v$ver/LICENSE"
 
 tmp="$(mktemp -d)"
@@ -21,7 +21,9 @@ lic_sum="$(shasum -a 256 "$tmp/LICENSE" | cut -d' ' -f1)"
 echo "sha256 .deb:    $deb_sum"
 echo "sha256 LICENSE: $lic_sum"
 
-sed -i.bak -e "s/^pkgver=.*/pkgver=$ver/" -e "s/^pkgrel=.*/pkgrel=1/" \
+# The files were called Forever-AddOn-Manager-… up to 1.1.3.
+sed -i.bak -e "s#/Forever-AddOn-Manager-#/Forged-Forever-AddOn-Manager-#" \
+    -e "s/^pkgver=.*/pkgver=$ver/" -e "s/^pkgrel=.*/pkgrel=1/" \
     -e "s/^sha256sums=.*/sha256sums=('$lic_sum')/" \
     -e "s/^sha256sums_x86_64=.*/sha256sums_x86_64=('$deb_sum')/" PKGBUILD
 rm -f PKGBUILD.bak
