@@ -1,6 +1,6 @@
 [package]
 name = "forever-addon-manager"
-version = "1.2.0"
+version = "1.2.1"
 description = "Addon manager for WoW Forever"
 license = "MIT"
 edition = "2021"
