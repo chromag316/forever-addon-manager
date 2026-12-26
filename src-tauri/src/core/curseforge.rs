@@ -12,6 +12,7 @@ pub const WOW_GAME_ID: i64 = 1;
 const BASE: &str = "https://api.curseforge.com";
 /// Limit for one API call. Downloads have no overall limit (addon zips can be large).
 pub const API_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(30);
+const MAX_REDIRECTS: usize = 10;
 pub const KEY_REJECTED: &str = "CurseForge didn't accept your API key. Check it in Settings → Test Key.";
 
 /// Removes everything that can't be part of a CurseForge key but often comes along when
@@ -34,12 +35,19 @@ pub struct Api {
     http: reqwest::Client,
 }
 
-pub fn http_client() -> reqwest::Client {
+fn http_builder() -> reqwest::ClientBuilder {
     reqwest::Client::builder()
         .user_agent("ForeverAddOnManager")
         .connect_timeout(std::time::Duration::from_secs(20))
-        .build()
-        .expect("http client")
+}
+
+pub fn http_client() -> reqwest::Client {
+    http_builder().build().expect("http client")
+}
+
+/// Whether a download address may get the API key: only CurseForge's file servers, over HTTPS.
+pub(crate) fn takes_key(url: &reqwest::Url) -> bool {
+    url.scheme() == "https" && url.host_str().is_some_and(|h| h == "forgecdn.net" || h.ends_with(".forgecdn.net"))
 }
 
 impl Api {
@@ -127,6 +135,33 @@ impl Api {
         Ok(self.files(m.id, gvt).await?.into_iter().filter(|f| f.release_type <= release_type).max_by_key(|f| f.id))
     }
 
+    /// Request for a file, with the API key only if the address is one of CurseForge's.
+    pub(crate) fn file_request(&self, http: &reqwest::Client, url: &reqwest::Url) -> reqwest::RequestBuilder {
+        let req = http.get(url.clone());
+        if takes_key(url) && !self.key.is_empty() { req.header("x-api-key", &self.key) } else { req }
+    }
+
+    /// Downloads an addon file. CurseForge's file servers require the API key too.
+    /// Redirects are followed here, because reqwest would pass the key on to any host.
+    pub async fn download(&self, url: &str, dest: &Path) -> Result<(), String> {
+        let http = http_builder().redirect(reqwest::redirect::Policy::none()).build().map_err(|e| e.to_string())?;
+        let mut url = reqwest::Url::parse(url).map_err(|e| format!("Download failed: {e}"))?;
+        for _ in 0..=MAX_REDIRECTS {
+            let resp = self.file_request(&http, &url).send().await.map_err(|e| format!("Download failed: {e}"))?;
+            if resp.status().is_redirection() {
+                let next = resp.headers().get("location").and_then(|v| v.to_str().ok())
+                    .ok_or("Download failed: the server sent a redirect without an address.")?;
+                url = url.join(next).map_err(|e| format!("Download failed: {e}"))?;
+                continue;
+            }
+            if takes_key(&url) && resp.status().as_u16() == 401 {
+                return Err(KEY_REJECTED.into());
+            }
+            return save(resp, dest).await;
+        }
+        Err("Download failed: too many redirects.".into())
+    }
+
     /// Checks the key without revealing it.
     pub async fn diagnose_key(&self) -> String {
         let mut notes = vec![format!("Key length: {} characters.", self.key.len())];
@@ -145,9 +180,14 @@ impl Api {
     }
 }
 
-/// Streams a download to `dest` (addon zips can be hundreds of MB).
+/// Downloads a file from anywhere but CurseForge (no API key is sent).
 pub async fn download(http: &reqwest::Client, url: &str, dest: &Path) -> Result<(), String> {
     let resp = http.get(url).send().await.map_err(|e| format!("Download failed: {e}"))?;
+    save(resp, dest).await
+}
+
+/// Streams a reply to `dest` (addon zips can be hundreds of MB).
+async fn save(resp: reqwest::Response, dest: &Path) -> Result<(), String> {
     if !resp.status().is_success() {
         return Err(format!("Download failed (HTTP {})", resp.status().as_u16()));
     }

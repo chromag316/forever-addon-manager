@@ -395,7 +395,7 @@ impl Manager {
             return Err(format!("{name}'s author only allows downloads from CurseForge. Download the zip from its page and drop it on this window."));
         };
         let zip = temp_path("fam-dl").with_extension("zip");
-        curseforge::download(&self.http, url, &zip).await?;
+        self.api().download(url, &zip).await?;
         let staging = temp_path("fam-x");
         let (z, st) = (zip.clone(), staging.clone());
         let res = tokio::task::spawn_blocking(move || sources::unzip(&z, &st)).await.map_err(|e| e.to_string());

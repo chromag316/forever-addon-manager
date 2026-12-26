@@ -195,3 +195,59 @@ async fn zip_install_is_tracked_locally() {
     assert!(m.install_zip(&root.join("missing.zip").to_string_lossy()).await.unwrap_err().contains("doesn't exist"));
     let _ = std::fs::remove_dir_all(&root);
 }
+
+/// CurseForge's file servers need the API key; no other server may ever get it.
+#[test]
+fn download_key_goes_only_to_curseforge() {
+    use super::curseforge::{http_client, Api};
+    let (api, http) = (Api::new("test-key".into()), http_client());
+    let sent = |api: &Api, url: &str| {
+        let req = api.file_request(&http, &url.parse().expect("url")).build().expect("request");
+        req.headers().get("x-api-key").map(|v| v.to_str().expect("header").to_string())
+    };
+    for url in ["https://edge.forgecdn.net/files/0/200/d.zip", "https://mediafilez.forgecdn.net/files/0/200/d.zip"] {
+        assert_eq!(sent(&api, url).as_deref(), Some("test-key"), "{url}");
+        assert_eq!(sent(&Api::new(String::new()), url), None, "no key saved");
+    }
+    for url in [
+        "http://edge.forgecdn.net/files/0/200/d.zip",
+        "https://forgecdn.net.example.com/d.zip",
+        "https://notforgecdn.net/d.zip",
+        "https://edge.forgecdn.net@example.com/d.zip",
+        "https://github.com/a/b/releases/download/v1/d.zip",
+    ] {
+        assert_eq!(sent(&api, url), None, "{url}");
+    }
+}
+
+/// Redirects are followed by hand, so a relative one has to work and a loop has to end.
+#[tokio::test]
+async fn download_follows_redirects() {
+    use std::io::{Read, Write};
+    let server = std::net::TcpListener::bind("127.0.0.1:0").expect("bind");
+    let base = format!("http://{}", server.local_addr().expect("address"));
+    std::thread::spawn(move || {
+        for conn in server.incoming() {
+            let Ok(mut conn) = conn else { return };
+            let mut buf = [0u8; 4096];
+            let n = conn.read(&mut buf).unwrap_or(0);
+            let req = String::from_utf8_lossy(&buf[..n]).to_lowercase();
+            let reply = if req.contains("x-api-key") {
+                "HTTP/1.1 500 Key leaked\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"
+            } else if req.starts_with("get /start") {
+                "HTTP/1.1 302 Found\r\nLocation: /file\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"
+            } else if req.starts_with("get /file") {
+                "HTTP/1.1 200 OK\r\nContent-Length: 5\r\nConnection: close\r\n\r\nhello"
+            } else {
+                "HTTP/1.1 302 Found\r\nLocation: /loop\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"
+            };
+            let _ = conn.write_all(reply.as_bytes());
+        }
+    });
+    let api = super::curseforge::Api::new("test-key".into());
+    let dest = std::env::temp_dir().join(format!("fam-redirect-test-{}", std::process::id()));
+    api.download(&format!("{base}/start"), &dest).await.expect("download");
+    assert_eq!(std::fs::read(&dest).expect("file"), b"hello");
+    assert!(api.download(&format!("{base}/loop"), &dest).await.unwrap_err().contains("too many redirects"));
+    let _ = std::fs::remove_file(&dest);
+}
