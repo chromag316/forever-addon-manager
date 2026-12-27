@@ -28,20 +28,20 @@ built on the official CurseForge API. About 6 MB instead of the 643 MB CurseForg
 
 <img alt="The Get Addons tab: popular WoW Forever addons from CurseForge with Install and Website buttons" src="docs/images/screenshot-get-addons-dark.png" width="900">
 
-## Download (v1.2.1)
+## Download (v1.3.0)
 | System | Download |
 |---|---|
-| macOS 11+ (Intel and Apple Silicon) | [Forged-Forever-AddOn-Manager-1.2.1-macOS.dmg](https://github.com/chromag316/forever-addon-manager/releases/download/v1.2.1/Forged-Forever-AddOn-Manager-1.2.1-macOS.dmg) |
-| Windows 10/11 | [Forged-Forever-AddOn-Manager-1.2.1-Windows-x64-setup.exe](https://github.com/chromag316/forever-addon-manager/releases/download/v1.2.1/Forged-Forever-AddOn-Manager-1.2.1-Windows-x64-setup.exe) |
-| Debian / Ubuntu | [Forged-Forever-AddOn-Manager-1.2.1-Linux-amd64.deb](https://github.com/chromag316/forever-addon-manager/releases/download/v1.2.1/Forged-Forever-AddOn-Manager-1.2.1-Linux-amd64.deb) |
-| Fedora / openSUSE | [Forged-Forever-AddOn-Manager-1.2.1-Linux-x86_64.rpm](https://github.com/chromag316/forever-addon-manager/releases/download/v1.2.1/Forged-Forever-AddOn-Manager-1.2.1-Linux-x86_64.rpm) |
+| macOS 11+ (Intel and Apple Silicon) | [Forged-Forever-AddOn-Manager-1.3.0-macOS.dmg](https://github.com/chromag316/forever-addon-manager/releases/download/v1.3.0/Forged-Forever-AddOn-Manager-1.3.0-macOS.dmg) |
+| Windows 10/11 | [Forged-Forever-AddOn-Manager-1.3.0-Windows-x64-setup.exe](https://github.com/chromag316/forever-addon-manager/releases/download/v1.3.0/Forged-Forever-AddOn-Manager-1.3.0-Windows-x64-setup.exe) |
+| Debian / Ubuntu | [Forged-Forever-AddOn-Manager-1.3.0-Linux-amd64.deb](https://github.com/chromag316/forever-addon-manager/releases/download/v1.3.0/Forged-Forever-AddOn-Manager-1.3.0-Linux-amd64.deb) |
+| Fedora / openSUSE | [Forged-Forever-AddOn-Manager-1.3.0-Linux-x86_64.rpm](https://github.com/chromag316/forever-addon-manager/releases/download/v1.3.0/Forged-Forever-AddOn-Manager-1.3.0-Linux-x86_64.rpm) |
 | Arch Linux | Build the package from [packaging/aur](packaging/aur) (see below) |
 
-Release notes and all files: [v1.2.1](https://github.com/chromag316/forever-addon-manager/releases/tag/v1.2.1).
+Release notes and all files: [v1.3.0](https://github.com/chromag316/forever-addon-manager/releases/tag/v1.3.0).
 Newer versions, if any, are on the [latest release](https://github.com/chromag316/forever-addon-manager/releases/latest) page.
 
 **What's new**
-- **1.2.1:** the app now sends your API key when it downloads addons from CurseForge, which
+- **1.3.0:** the app now sends your API key when it downloads addons from CurseForge, which
   CurseForge requires since July 2026. The key only goes to CurseForge's own servers.
 - **1.2.0:** the app has a new name. Forever AddOn Manager is now **Forged Forever AddOn Manager**,
   to match the Forged Forever addons. Your settings, API key and tracked addons carry over. On
@@ -62,8 +62,8 @@ Newer versions, if any, are on the [latest release](https://github.com/chromag31
   first time right-click it and choose **Open**.
 - **Windows:** run the installer. If SmartScreen shows "Windows protected your PC" (it can for
   new releases until enough people have downloaded them), choose **More info → Run anyway**.
-- **Debian / Ubuntu:** `sudo apt install ./Forged-Forever-AddOn-Manager-1.2.1-Linux-amd64.deb`
-- **Fedora / openSUSE:** `sudo dnf install ./Forged-Forever-AddOn-Manager-1.2.1-Linux-x86_64.rpm`
+- **Debian / Ubuntu:** `sudo apt install ./Forged-Forever-AddOn-Manager-1.3.0-Linux-amd64.deb`
+- **Fedora / openSUSE:** `sudo dnf install ./Forged-Forever-AddOn-Manager-1.3.0-Linux-x86_64.rpm`
   (openSUSE: `sudo zypper install …`)
 - **Arch Linux:** the package isn't on the AUR yet. Build and install it from this repository:
   ```bash
@@ -105,7 +105,7 @@ App data (`state.json` and the API key file, readable only by you):
 - Linux: `~/.local/share/ForeverAddons`
 
 ## Code signing policy
-Releases up to and including 1.2.1 aren't signed yet, so Windows may show a SmartScreen warning.
+Releases up to and including 1.3.0 aren't signed yet, so Windows may show a SmartScreen warning.
 Signing is prepared in the release workflow, and this policy applies once it's switched on.
 
 Free code signing for the Windows installer is provided by [SignPath.io](https://about.signpath.io),
