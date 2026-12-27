@@ -1,7 +1,7 @@
 # Forged Forever AddOn Manager
 
 A small, fast addon manager for **WoW Forever** for macOS, Windows and Linux,
-built on the official CurseForge API. About 6 MB instead of the 643 MB CurseForge app.
+built on the official CurseForge API. The app is about 6 MB.
 
 <img alt="Forged Forever AddOn Manager showing installed CurseForge and Git addons, with one update available" src="docs/images/screenshot-dark.png" width="900">
 
