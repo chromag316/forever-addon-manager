@@ -26,7 +26,7 @@ built on the official CurseForge API. About 6 MB instead of the 643 MB CurseForg
   it's then tracked for updates. See [the FAQ](#why-cant-some-addons-be-installed-directly).
 - Folders the app didn't install and can't identify are listed but never touched.
 
-<img alt="The Get Addons tab: popular WoW Forever addons from CurseForge with Install and Website buttons" src="docs/images/screenshot-get-addons-dark.png" width="900">
+<img alt="The Get Addons tab: popular WoW Forever addons from CurseForge with Install and Download buttons" src="docs/images/screenshot-get-addons-dark.png" width="900">
 
 ## Download (v1.3.0)
 | System | Download |
