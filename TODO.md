@@ -23,9 +23,16 @@
   - Release signing waits for a manual approval in SignPath (up to an hour); approve it while the
     release build runs.
   - Check the next release's .exe shows a verified publisher (Properties → Digital Signatures).
-- [ ] **AUR:** test `makepkg -si` in `packaging/aur/` on Arch, then publish
-  `forever-addon-manager-bin` (needs an AUR account). Until then, the README's Arch row
-  points to `packaging/aur/`; change it to the AUR once published.
+- [ ] **Publish the Arch package on the AUR** as `forever-addon-manager-bin`, so Arch users can
+  install it with `yay -S forever-addon-manager-bin`. The name was free on 2026-12-27, and
+  `packaging/aur/` points to 1.3.0.
+  - Done: 1.3.0 built, installed and opened in a clean Arch container on 2026-12-27.
+  - Create an account at <https://aur.archlinux.org/register> (username `chromag316`, to match
+    GitHub), hide the email address if possible, and add the public SSH key used for GitHub.
+  - Push `PKGBUILD` and `.SRCINFO` to `ssh://aur@aur.archlinux.org/forever-addon-manager-bin.git`.
+  - Change the README's Arch row and install steps, and the Arch lines in the release notes text
+    in `.github/workflows/build.yml`, from `packaging/aur/` to the AUR.
+  - After every release: run `packaging/aur/update.sh <version>`, then push to the AUR again.
 - [ ] **Arch 401 error:** check Settings → Test Key on the Arch machine with 1.0.0 (pasted keys
   are now cleaned, which may already fix it).
 - [ ] **GitHub contributors box:** check it shows only chromag316 once GitHub refreshes its cache;
